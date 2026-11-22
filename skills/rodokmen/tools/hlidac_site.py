@@ -134,7 +134,7 @@ def main():
                 cmd = (tc.get("args") or {}).get("CommandLine", "") or ""
                 ws = vstup.get("workspacePaths") or []
                 cwd = ws[0] if ws else os.getcwd()
-                tool = "PowerShell" if os.name == "nt" else "Bash"
+                tool = "PowerShell"   # posoudit("PowerShell", …) skontroluje PS aj Bash pravidlá na každom OS
                 duvod = posoudit(tool, cmd, cwd)
                 if duvod:
                     print(json.dumps({"decision": "deny", "reason": f"Hlídač sítě: {duvod}.\n{RADA}"}, ensure_ascii=False))
