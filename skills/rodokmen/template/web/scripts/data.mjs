@@ -4,6 +4,14 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+// Astro 7 potrebuje Node ≥ 22.12 – povedať to hneď a zrozumiteľne, nie až chybou pri `astro build`.
+const [maj, min] = process.versions.node.split(".").map(Number);
+if (maj < 22 || (maj === 22 && min < 12)) {
+  console.error(`CHYBA: web potrebuje Node 22.12 alebo novší, tu je ${process.versions.node}. Nainštaluj aktuálny ` +
+    "Node LTS (macOS: brew install node, Windows: winget install OpenJS.NodeJS.LTS, potom reštartuj reláciu) a spusti znova.");
+  process.exit(1);
+}
+
 const script = fileURLToPath(new URL("../../tools/export_web.py", import.meta.url));
 const candidates = process.platform === "win32"
   ? [["python"], ["py", "-3"], ["python3"]]

@@ -6,6 +6,40 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.10.2 – 16. 11. 2026
+
+Opravná verzia: bezpečnejšie založenie a aktualizácia projektu, správna požiadavka na Node.js a pravidlá, aby chybné „nie je tam“ od pomocníka neschovalo predka.
+
+**Opravy**
+- Založenie a aktualizácia projektu už nemôžu zapísať mimo projektu, keď je `.claude/` alebo `.skill_verze` symbolický odkaz inam (#193). Komentár v strážcovi siete (`hlidac_site.py`), ktorý skener Hermes Agent mylne bral ako nebezpečný kód, je preformulovaný.
+- Web potrebuje **Node 22.12** alebo novší (Astro 7) – návod predtým uvádzal Node 20. `npm run data` teraz starší Node hneď zrozumiteľne ohlási.
+- `kontrola.py` upozorní na hypotézu (`HYPOTEZY`) zapísanú inak než `dict(…)` – export webu na nej padal.
+- Brzda (`slusne.py`) už nezastaví celý Kramerius na hodiny kvôli HTTP 403 pri neveřejnom diele (OCR, stránky, obrázky) – nejde o blokáciu, dielo len nie je voľne dostupné.
+
+**Návody**
+- Záporný výsledok pomocníka („prešiel som snímky 20–60, nie je tam“) hlavný model prijme len s dokladom – prvé a posledné meno a dáta z každej snímky, čítané po zväčšení (`mapa_knihy.py --sloupce`) – a v denníku rozlíši úsek prejdený s dokladom a len orientačne. Chybné „nie je“ predtým mohlo predka schovať natrvalo.
+
+## 0.10.1 – 13. 11. 2026
+
+Hlavná zmena: **ZA Opava a SOA Praha obmedzili automatizovaný prístup.** ZA Opava od novembra nepúšťa nástroje ani k obrázkom a SOA Praha oznámila „automatizované bezpečnostné opatrenia a limity“ v eBadatelni. Obe badateľne ďalej fungujú v prehliadači tempom človeka.
+
+**Nové**
+- ZA Opava: celý snímok cez Playwright (skladanie dlaždíc cez `cache.py uloz` do zdieľanej medzipamäte, #191).
+- `zapis.py --prepsat` nahradí položku celú, aj keď náhrada niektoré polia nemá.
+
+**Opravy**
+- ZA Opava: `soal_zoomify.py` pre Opavu skončí zrozumiteľnou hláškou s náhradným postupom a brzda skripty na `archives.cz` zastaví (pre SOA Litoměřice nástroj funguje ďalej).
+- Lokálny web: `npm run nahled` už nehlási „Another astro preview server is already running“ (`--ignore-lock`, #186).
+- `zapis.py` už potichu neprepíše existujúcu položku kratšou verziou – ak by sa stratili polia, nič nezmení a vypíše ich.
+- `kontrola.py` novo upozorní na preklad uložený pod iným kľúčom než `cs`, na rodinný dokument bez výrezu a na chybne zapísanú položku `ISSUES`.
+- `napady.py` neberie „† pred 6/1919“ ako úmrtie v roku 1919.
+- `ramecek.py` bez výrezu nespadne a nič nezapíše; `anno_snap.py` zrozumiteľne ohlási, že dotaz v čísle novín nemá zhodu.
+- Kontrola novej verzie (`verze.py`) nájde skill nainštalovaný k účtu v aplikácii Claude desktop aj z kópie v projektu.
+
+**Návody**
+- SOA Praha: čo robiť, keď eBadatelna obmedzí aj prehliadač (#190).
+- ZA Opava: denný limit ~50 snímok, „Server Exception“ hneď po CAPTCHA nie je limit, žiadne `fetch` na stránke, párovanie matrík a pozemkových kníh na FamilySearch.
+
 ## 0.10.0 – 10. 11. 2026
 
 Prepracované návody (kratší `SKILL.md`, nová `instalace.md` a slovenská `metodika.md` namiesto `playbook.md`), Cloudflare s vlastným názvom webu, vylepšená brzda a strážca siete, Windows opravy (kódovanie, cesty s medzerou, `npx.mjs`), opravy pádov exportu/importu a § 25b pri matričných úradoch.

@@ -3,7 +3,7 @@
 Čítaj pri zakladaní projektu alebo keď niektorý nástroj chýba či padá pri inštalácii.
 
 ## Nástroje
-Skontroluj: `python --version` (≥ 3.9; na macOS/Linuxe `python3 --version`), `node --version` (≥ 20), `magick -version` (ImageMagick 7; ak je len verzia 6 s príkazom `convert`, nástroje ju mimo Windows použijú samy), `git --version`.
+Skontroluj: `python --version` (≥ 3.9; na macOS/Linuxe `python3 --version`), `node --version` (≥ 22.12, kvôli Astru 7), `magick -version` (ImageMagick 7; ak je len verzia 6 s príkazom `convert`, nástroje ju mimo Windows použijú samy), `git --version`.
 Čo chýba, pomôž nainštalovať. Inštaláciu systémových vecí nechaj používateľa potvrdiť; interaktívne príkazy mu daj s predponou `!`, nech ich spustí sám.
 - **macOS:** Homebrew `brew install python node imagemagick git`.
 - **Windows:** winget alebo inštalátory z python.org, nodejs.org, imagemagick.org. **winget vždy s plnými prepínačmi**, inak spadne na otázke k zdroju msstore („Error reading input in prompt“):
@@ -31,7 +31,7 @@ Potrebuješ ho pre archívy a portály, ktoré sťahovacie nástroje nepúšťaj
 
 ## Založenie projektu
 1. Spýtaj sa, kde má projekt byť (navrhni `~/Rodokmen` alebo priečinok v scratchi), a založ ho: `python -I -X utf8 SKILL_DIR/tools/novy_projekt.py <priečinok>`.
-   Ak chce používateľ najprv vidieť, ako web vyzerá, založ vedľa ukážku: `… novy_projekt.py ~/Rodokmen-ukazka --ukazka`, potom `cd web && npm install && npm run nahled` a pošli mu odkaz http://localhost:4321.
+   Ak chce používateľ najprv vidieť, ako web vyzerá, založ vedľa ukážku: `… novy_projekt.py ~/Rodokmen-ukazka --ukazka`, potom `cd web && npm install && npm run nahled` (na pozadí) a pošli mu odkaz http://localhost:4321.
 2. Spýtaj sa, či zapnúť **strážcu siete** (`… novy_projekt.py <priečinok> --hlidac`, vypnutie `--bez-hlidace`).
    Vysvetli jednou vetou: archívy blokujú IP adresu po sérii rýchlych dopytov. Strážca je malý skript v projektu (`tools/hlidac_site.py`, hook v `hooks.json`, `.agents/hooks.json` a `.claude/settings.json`), ktorý pred každým príkazom skontroluje, že sťahovanie ide cez brzdu, a inak ho zamietne. Sám nič nesťahuje. Bez neho platia pravidlá brzdy v `AGENTS.md` / `CLAUDE.md` a zákaz priameho `curl`/`wget`.
 3. V projekte urob `git init` a prvé uloženie (git = história zmien, ak by sa niečo pokazilo). Odporúčaj pokračovať **z tohto priečinka** (súbory `AGENTS.md` a `CLAUDE.md` v ňom zaistia, že nabudúce nadviažeš).

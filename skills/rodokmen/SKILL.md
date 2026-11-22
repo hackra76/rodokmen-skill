@@ -44,7 +44,7 @@ Nájdeš v ňom `tools/` (nástroje), `template/` (šablóna projektu a webu) a 
 2. Projekt ešte neexistuje → **Fáza 0**.
 
 ## Fáza 0 – Príprava (jedenkrát)
-**Než začneš, prečítaj `reference/instalace.md`** a postupuj podľa neho: kontrola nástrojov (Python ≥ 3.9, Node ≥ 20, ImageMagick, git),
+**Než začneš, prečítaj `reference/instalace.md`** a postupuj podľa neho: kontrola nástrojov (Python ≥ 3.9, Node ≥ 22.12, ImageMagick, git),
 certifikáty na macOS, Windows, prehliadač pre archívy, založenie projektu (`python -I -X utf8 SKILL_DIR/tools/novy_projekt.py <priečinok>`,
 voliteľne `--ukazka` a `--hlidac`), `git init`, „Pre koho“ v `STAV.md` a názov webu.
 **Windows:** vo všetkých príkazoch skillu namiesto `python3 -I` používaj `python -I -X utf8` (`python3` býva nefunkčný alias
@@ -96,7 +96,8 @@ Základná slučka pre každú osobu:
    6. osobu/osoby do `data/osoby.py` (`f` fakty, `r` kľúč zápisu, `st="doc"`), súrodencov a krstných rodičov do `SIDE`;
       kľúč zápisu k existujúcej osobě pridaj cez `python -I -X utf8 tools/zapis.py odkaz <číslo osoby | časť mena z SIDE> <kľúč>`.
    Nová obec predkov → `tools/mista.py pridej "Obec"` (mapa; pre viacslovné názvy pripraví regex pokrývajúci skloňovanie), nový pradedo alebo prababka (8–15) → rod do `LINES`.
-6. **Zapíš hľadanie do denníka** `data/research_log.md` – aj neúspešné, s rozsahom (ktoré roky/snímky si prešiel).
+6. **Zapíš hľadanie do denníka** `data/research_log.md` – aj neúspešné, s rozsahom (ktoré roky/snímky si prešiel)
+   a pri neúspešnom uveď, či s dokladom, alebo len orientačne (Pomocníci nižšie).
    **Zjavne súvisiaci výskyt** po ceste (vzácne priezvisko rodu, rovnaký dom, meno z rodinného rozprávania) zapíš do výsledku so snímkou – je to stopa, nie doklad.
 7. Spusti `python -I -X utf8 tools/kontrola.py` a oprav prípadné chyby.
 
@@ -128,8 +129,9 @@ Archívy blokujú IP adresu po sérii rýchlych dopytov (MZA aj na hodiny, ZA Op
 ### Pomocníci (subagenti) – šetrne
 Na veľké kolo (napr. „prejdi 5 zväzkov a nájdi všetkých nositeľov priezviska Dvorský“) môžeš pustiť 2–4 pomocníkov paralelne.
 Pred veľkým kolom povedz používateľovi, čo plánuješ a prečo, a nechaj si to schváliť. **Pomocníkov spúšťaj na úspornom modeli** (`Model: "flash"` v Antigravity, resp. `sonnet` v Claude Code): hľadanie a prvé čítanie zvládnu za zlomok nákladov, overenie na snímke a zápis do dát robíš ty.
-- Presné zadanie: zväzok, snímky, koho hľadať, formát výsledku (kľúč, snímka, súradnice zápisu, prepis), technické nástrahy (`matriky.md`) a pravidlá brzdy (`tools/slusne.py`). U každej prejdenej snímky nech napíše, čo na nej skutočne prečítal (rok, prvé meno), a spomenie zjavne súvisiace výskyty.
+- Presné zadanie: zväzok, snímky, koho hľadať, formát výsledku (kľúč, snímka, súradnice zápisu, prepis), technické nástrahy (`matriky.md`) a pravidlá brzdy (`tools/slusne.py`). U každej prejdenej snímky nech napíše, čo na nej skutočne prečítal (rok, prvé meno), a spomenie zjavne súvisiace výskyty. Register nech číta po stĺpcoch (`mapa_knihy.py … --sloupce`, `reference/matriky.md` → Čítanie písma a jazyky) – jeho „v registri nie je“ bez toho neber ako výsledok.
 - Pomocník píše len do `pracovni/pom_<vetva>/`, **do `data/` nikdy**. Zapisuješ ty; výstupy nemaž, kým nie sú vyťažené.
+- **Záporný výsledek pomocníka („prešiel som snímky 20–60, nie je tam“) nie je hotový výsledok** – chybné „nie je“ schová predka natrvalo. Prijmi ho len s dokladom: pri každej snímke prvé a posledné meno a rozsah dátumov, čítané po zväčšení (celá strana zmenšená na obrazovku nestačí); nadväzujúce úseky nech sa o snímku prekrývajú. Do zadania mu napíš štruktúru prameňa (čo je v ktorom stĺpci, či je register len zomretých, alebo spoločný). V denníku rozlíš úsek prejdený **s dokladom** a len **orientačne** – „už prejdené, znova nehľadať“ platí len pre prvý. Čítanie knihy bez registra (hľadanie naslepo) daj silnejšiemu modelu, nie lacnejšiemu.
 - **Ich čítanie vždy over sám na snímke** (`python -I -X utf8 tools/overit.py <snímka> x0,y0,x1,y1 pracovni/over`), než ho zapíšeš ako `doc` (princíp štyroch očí – pomocník nemá kontext celej dediny).
 - Na zle čitateľné knihy (kurent 1. polovice 19. storočia, vyblednuté snímky) pomocníkov nepúšťaj; ARON a Porta fontium zvládajú dobre. Prehliadač môže používať naraz len jeden pomocník.
 
@@ -145,7 +147,7 @@ Podrobne v `reference/pribehy.md`. Toto rodina na webe číta najradšej – nen
 
 ## Fáza 4 – Web
 Podrobne v `reference/web.md`. V skratke:
-1. `cd web && npm install` (jedenkrát), potom `npm run nahled` → http://localhost:4321 – ukáž používateľovi.
+1. `cd web && npm install` (jedenkrát), potom `npm run nahled` **na pozadí** (beží, kým ho nezastavíš) → http://localhost:4321 – ukáž používateľovi. Ak si potom web púšťa používateľ sám (`npm run nahled`), svoj náhľad predtým ukonči.
 2. Nastav `data/web.json`: názov, úvod, kontakt a **prihlasovaciu otázku a odpoveď** (web je chránený pre rodinu).
 3. Po každej zmene dát: `npm run data && npm run build`. Hlášky `POZOR: nefunkční odkaz` oprav hneď. Po väčšom kole skontroluj aj úvodné texty vo `web.json` (`uvod`, `zajimavosti_na_uvodu`) – zastarávajú.
 4. Pred zverejnením prejdi s používateľom `reference/soukromi.md` (čo na webe bude, žijúci ľudia, hlášky `CITLIVÉ` z `kontrola.py`; schválené zapíš do `web.json` → `citlive_schvaleno`).
@@ -183,7 +185,7 @@ a `zdroje/` (výrezy pre web / plné rozlíšenie), `dokumenty/` (originály od 
 | `ebadatelna.py` | SOA Praha: trvalý odkaz, náhľad a výrez zo snímky uloženej z prehliadača (sťahovať nesmie) |
 | `ahmp_search.sh`, `ahmp_scan.py` | matriky Prahy (AHMP) |
 | `policie_prihlasky.py` | pražské policajné prihlášky 1850–1914 |
-| `soal_zoomify.py` | snímka SOA Litoměřice alebo ZA Opava (knihu nájdi v prehliadači) |
+| `soal_zoomify.py` | snímka SOA Litoměřice (knihu nájdi v prehliadači); ZA Opava len v prehliadači (`portaly.md`) |
 | `matricula_dl.sh`, `matricula_batch.sh` | snímky z Matriculy (Rakúsko, Bavorsko, Poľsko…) |
 | `anno.py`, `anno_snap.py`, `kramerius.py` | noviny: ANNO (rakúske, `--ztraty` = zoznamy strát 1914–1919), Kramerius (české) |
 | `mapa_knihy.py` | mapa knihy po obciach a montáž stĺpca mien (`matriky.md`) |

@@ -61,7 +61,7 @@ Matriky v ČR sú online u ôsmich štátnych oblastných archívov podľa toho,
 | SOA Litoměřice | severné Čechy | Digitální badatelna – digi.soalitomerice.cz | **čiastočne – `soal_zoomify.py`** (knihu nájdi v prehliadači) |
 | AHMP | hl. m. Praha | katalog.ahmp.cz (Pragapublica) | **áno – `ahmp_search.sh`, `ahmp_scan.py`** |
 | MZA Brno | južná Morava, časť Vysočiny | Acta Publica – www.mza.cz/actapublica | **iba v prehliadači** – snímka obrazovky priblíženého zápisu |
-| ZA Opava | severná Morava a Sliezsko, Olomoucko | Digitální badatelna – digi.archives.cz/da/ | **čiastočne – `soal_zoomify.py`** (len s prehliadačom, CAPTCHU rieši používateľ) |
+| ZA Opava | severná Morava a Sliezsko, Olomoucko | Digitální badatelna – digi.archives.cz/da/ | **len v prehliadači, najlepšie Playwright** – celá snímka z dlaždíc, ktoré načíta prehliadač (postup nižšie; CAPTCHU rieši používateľ) |
 | Národní archiv | židovské matriky (HBMa), pražské policajné prihlášky 1850–1914 | VadeMeCum NA – vademecum.nacr.cz; digi.nacr.cz/prihlasky2 | prihlášky **áno – `policie_prihlasky.py`** |
 
 ### Zdieľaná medzipamäť snímok – `tools/cache.py`
@@ -87,6 +87,7 @@ Portály často opakovane sťahujú rovnaké dáta. Na úsporu siete a ochranu p
 - **Zväzok do dát:** `python -I -X utf8 tools/aron_img.py <apu_id> svazek`.
 
 ### SOA Praha (eBadatelna, soapraha.cz) – iba v prehliadači s medzipamäťou
+- **Od novembra 2026 archív obmedzuje aj automatizovanú prevádzku** (oznámenie na úvodnej stránke: „automatizované bezpečnostní opatření a limity“). Čítanie v prehliadači tempom človeka ďalej funguje. Ak narazíš na stránku s obmedzením, „Forbidden“ alebo snímku, ktorá sa nenačíta, skonči: `python -I -X utf8 tools/slusne.py zastav ebadatelna.soapraha.cz "obmedzenie v prehliadači"` a čítanie odovzdaj používateľovi.
 - Od 2. 11. 2026 archív zakazuje robotické sťahovanie cez robots.txt.
 - **Postup čítania a ukladania:**
   1. Zisti, či už snímku nemáš na disku:
@@ -133,10 +134,11 @@ Portály často opakovane sťahujú rovnaké dáta. Na úsporu siete a ochranu p
 - Snímku stiahni nástrojom: `python -I -X utf8 tools/soal_zoomify.py "<cela_adresa>" 0 pracovni/x.jpg`.
 - Pozor: po cca 100 požiadavkách portál blokuje na 30 minút.
 
-### ZA Opava – `tools/soal_zoomify.py`
-- Portál `https://digi.archives.cz/da/` vyžaduje pripojený prehliadač a CAPTCHU rieši používateľ.
-- Získaj adresu obrázka (pre viac snímok vždy najviac pár naraz, s pauzou aspoň 5 s) a stiahni cez `soal_zoomify.py`.
-- Obrázkový server `images.archives.cz` nepotrebuje cookies, ale **po niekoľkých snímkach rýchlo za sebou vracia 403** – sťahuj po jednom s pauzou a pri 403 skonči (brzda web zastaví). V prehliadači dodržuj pauzu aspoň 5 s medzi stránkami a nespúšťaj slučky na pozadí ani dávky celých zväzkov.
+### ZA Opava – len v prehliadači, najlepšie Playwright
+- Portál `https://digi.archives.cz/da/` má ochranu proti robotom (Radware) a **od novembra 2026 nepúšťa nástroje ani k obrázkom** (`robots.txt` „Disallow: /“, `images.archives.cz` vracia skriptom 403/404) – `soal_zoomify.py`, `curl` ani WebFetch nepoužívaj, brzda ich zastaví.
+- **Odporúčaný prehliadač je Playwright** – len v ňom možno snímku uložiť celú z dlaždíc (`cache.py uloz` podporuje `showZoomifySeparate…myImageUuid=…`, pri opakovaní doplní len chýbajúce dlaždice). V Chrome / vstavanom prehliadači ulož snímku obrazovky priblíženého zápisu, prípadne nech snímku uloží používateľ.
+- **Pozor na blokovanie:** pauza aspoň 5 s medzi stránkami, žiadne `fetch` na stránke, žiadne slučky. Denný limit je zhruba **50 snímok** (po prvom odmietnutí v ten deň skonči: `python -I -X utf8 tools/slusne.py zastav digi.archives.cz "denny limit"`). „Server Exception“ hneď po CAPTCHA nie je limit – znova otvor stránku alebo reštartuj prehliadač.
+- **To isté na FamilySearch:** matriky ZA Opava (*Czech Republic, Church Books, 1552–1981*) a pozemkové knihy (*Land Records, 1450–1889*) sú na FamilySearch v plnom rozlíšení a bez CAPTCHY (vždy porovnaj stránku s archívom, čísla snímok sa líšia).
 
 ### Pražské policajné prihlášky 1850–1914 (Národní archiv) – `tools/policie_prihlasky.py`
 - Prihlášky pražských rodín (otec, matka, deti, dátumy a miesta narodenia, sobáš, bydliská).

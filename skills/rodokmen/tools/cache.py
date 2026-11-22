@@ -14,10 +14,12 @@ najdlhšie nepoužité súbory sa mažú samy. Celý priečinok možno kedykoľv
 Použitie (z koreňa projektu):
   cache.py stav                       -> koľko miesta zaberá a koľko stiahnutí z archívu ušetrila (podrobne slusne.py stav)
   cache.py uloz <subor.json> [vystup.jpg] [--nahled nahled.jpg]
-                                      -> uloží snímku z prehliadača eBadatelny (výsledok úryvku v reference/portaly.md,
-                                         SOA Praha); súbor .json potom zmaže
+                                      -> uloží snímku z prehliadača eBadatelny, FamilySearch alebo ZA Opava (výsledok
+                                         úryvku v reference/portaly.md); súbor .json potom zmaže
   cache.py najdi <adresa snímky> [--nahled nahled.jpg]
-                                      -> cesta k uloženej snímke eBadatelny (/d/… alebo /a/…), inak kód 1
+                                      -> cesta k uloženej snímke eBadatelny (/d/… alebo /a/…), FamilySearch
+                                         (adresa $dist alebo /ark:/61903/3:1:…) alebo ZA Opava (adresa
+                                         showZoomifySeparate…myImageUuid=…), inak kód 1; vypíše aj rozmer
                                          (nájdená snímka sa počíta ako ušetrené otvorenie v prehliadači)
   --nahled nahled.jpg                 -> k tomu rovno náhľad široký 1600 px (na prečítanie stránky, bez siete)
 
@@ -216,13 +218,16 @@ FS_WEB = "www.familysearch.org"
 
 
 def z_prohlizece(adresa):
-    """(kľúč v medzipamäti, web) pre adresu snímky z prehliadača (eBadatelna, FamilySearch), inak None."""
+    """(kľúč v medzipamäti, web) pre adresu snímky z prehliadača (eBadatelna, FamilySearch, ZA Opava), inak None."""
     m = EBAD.search(adresa or "")
     if m:
         return klic_ebadatelna(*m.groups()), EBAD_WEB
     m = FS.search(adresa or "")
     if m:
         return f"familysearch/3_1_{m.group(1)}.jpg", FS_WEB   # bez dvojbodiek – Windows ich v názve súboru nepovolí
+    m = ZAO.search(adresa or "")
+    if m:
+        return f"zaopava/{m.group(1).replace('-', '').lower()}.jpg", ZAO_WEB
     return None
 
 
@@ -246,6 +251,18 @@ def _zapocti(host, velikost, z_disku=True):
 
 def klic_ebadatelna(druh, xid, n):
     return f"ebadatelna/{druh}/{xid}/sn{int(n):04d}.jpg"
+
+
+# ZA Opava: snímek určuje myImageUuid v adrese prohlížeče snímků (showZoomifySeparate), dá se zjistit bez otevření snímku
+ZAO = re.compile(r"archives\.cz/da/showZoomifySeparate\?.*?\bmyImageUuid=([0-9A-Fa-f-]{32,36})")
+ZAO_WEB = "images.archives.cz"
+
+
+def _sirka(p):
+    """Šířka a výška uloženého snímku (ImageMagick), jinak None."""
+    M = _magick()
+    r = subprocess.run([M, p + "[0]", "-format", "%w %h", "info:"], capture_output=True, text=True) if M else None
+    return tuple(map(int, r.stdout.split())) if r and re.fullmatch(r"\d+ \d+", r.stdout.strip()) else None
 
 
 def _ze_souboru(path):
@@ -301,13 +318,23 @@ def main(a):
     elif a[0] == "uloz" and len(a) > 1:
         d = _ze_souboru(a[1])
         zdroj = z_prohlizece(d.get("adresa", ""))
+        if d.get("chybi"):
+            sys.exit(f"chybějící dlaždice: {d['chybi']} – prohlížeč je nenačetl; spusť úryvek pro dlaždice znovu "
+                     "(doplní jen chybějící) a pak skládání")
         if not zdroj or not str(d.get("data", "")).startswith("data:image/"):
-            sys.exit("súbor nie je výsledok úryvku pre eBadatelnu ani FamilySearch (chýba adresa snímky alebo obrázok)")
+            sys.exit("súbor nie je výsledok úryvku pre eBadatelnu, FamilySearch ani ZA Opava (chýba adresa snímky "
+                     "alebo obrázok)")
         klic, web = zdroj
         znovu = os.path.exists(cesta(klic))   # snímka už bola uložená – prehliadač ju načítal z archívu zbytočne
         data = base64.b64decode(d["data"].split(",", 1)[1])
         if not cely(data):
             sys.exit("snímka z prehliadača nie je celá (chýba koniec obrázka) – počkajte na načítanie a uložte ju znova")
+        stary = _sirka(cesta(klic)) if znovu and web == ZAO_WEB else None
+        if stary and d.get("w") and stary[0] > int(d["w"]):   # ZA Opava: menší rozlišení nepřepíše větší
+            print(f"v mezipaměti už je větší snímek ({stary[0]} × {stary[1]}) – nechávám ho:", cesta(klic))
+            os.remove(a[1])
+            _nahled(cesta(klic), nahled, stary[0])
+            return
         p = uloz(klic, data)
         _zapocti(web, len(data), z_disku=False)
         if not p:
@@ -334,7 +361,8 @@ def main(a):
             sys.exit(1)
         _pouzito(p)
         _zapocti(zdroj[1], os.path.getsize(p))   # snímka sa nemusí znova otvárať v prehliadači
-        print(p)
+        r = _sirka(p)
+        print(p, f"({r[0]} × {r[1]})" if r else "")
         _nahled(p, nahled)
     else:
         sys.exit(__doc__)

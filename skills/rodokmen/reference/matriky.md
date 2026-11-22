@@ -6,7 +6,7 @@
 | **N** | narodenia (krsty), *Liber natorum / baptisatorum*, *Geburtsbuch*, *Születési anyakönyv* | dátum narodenia a krstu, dom (súp. č.), dieťa, rodičia (od ~1784 aj ich rodičia a bydlisko), krstní rodičia, pôrodná babica | pohlavie, legitimita, rodičia matky → ďalšia generácia |
 | **O** | sobáše (oddaní), *Liber copulatorum / matrimoniorum*, *Trauungsbuch*, *Házassági anyakönyv* | dátum, dom, ženích a nevesta (vek, stav, náboženstvo), ich rodičia, svedkovia | **najlepší prvý cieľ** – otvára dve rodiny naraz |
 | **Z** | zomrelí, *Liber defunctorum / mortuorum*, *Sterbebuch*, *Halotti anyakönyv* | dátum úmrtia a pohrebu, dom, meno, vek, príčina | vek → odhad roku narodenia, stav (vdova po…) |
-| **I** | index (register) k N/O/Z | meno → dátum / strana | rýchle hľadanie; **index býva neúplný**, negatívny výsledok v indexe nič nedokazuje |
+| **I** | index (register) k N/O/Z | meno → dátum / strana | rýchle hľadanie; **index býva neúplný**, negatívny výsledok v indexe nič nedokazuje – a „v registri nie je“ over čítaním po stĺpcoch (Čítanie písma a jazyky) |
 
 Ďalšie pramene: sčítanie ľudu (1869 na Slovensku a v Uhorsku; 1857–1921 v Česku – operáty 1930 sú len v Národním archíve,
 bežne neprístupné a online nie sú; domácnosti s dátumami narodenia), urbáre a pozemkové knihy (kto vlastnil aký dom – prepojí generácie cez nehnuteľnosť), vojenské záznamy, domovské listy, parte. Pozri `portaly.md` a `metodika.md` (Pramene mimo ČR).
@@ -48,8 +48,9 @@ Dedinské farnosti viedli knihu často **po obciach**: každá obec má vlastný
 ## Čítanie písma a jazyky
 - **Jazyky na Slovensku (Uhorsko):** do cca 1840/1850 najmä latinčina, v rokoch 1840–1918 často maďarčina, v evanjelických matrikách bibličtina (slovakizovaná čeština) alebo nemčina, po roku 1918 slovenčina.
 - **Jazyky v Čechách a na Morave:** do ~1780 latinčina alebo čeština, potom nemčina (kurent), od ~1860 často čeština, v 20. storočí čeština.
-- **Kurent (nemecké novogotické písmo):** stiahni plné rozlíšenie a rozrež stránku na štvrtiny (stĺpec mien + dátumy),
-  `magick f.jpg -crop 1250x1650+X+Y +repage ctvrt.jpg`. Dopisované riadky sa ľahko prečítajú nesprávne – údaj z registra vždy over v matrike.
+- **Register čítaj po stĺpcoch, nie celú dvojstranu naraz.** Pri rýchlom čítaní stĺpca priezvisk sa meno ľahko prehliadne (skutočná chyba: „v registri oddaných 1686–1739 nie je“, a bolo tam trikrát – rod sa potom dohľadal o tri generácie ďalej). Snímku v plnom rozlíšení rozrež na zvislé pruhy a každý prečítaj zvlášť, riadok po riadku: `python -I -X utf8 tools/mapa_knihy.py aron <apu> <snímka> <snímka> --sloupce 4` (alebo `soubory <obrázok>`; hranice podľa stĺpcov registra, napr. rodič – meno – rok – fólio: `--sloupce 0.3,0.55,0.8`; jednu stranu dvojstrany vyberie `--vyrez 0,0,0.5,1`). **Negatívny výsledok z registra zapíš až po takomto čítaní.**
+- Ozdobné veľké písmená v registroch 17. a 18. storočia radia mená inam, než čakáš: **Š písané ako „St“ / „Sſt“** (Sſtiepanek = Štěpánek), W namiesto V a O (Wawra, Wotawa), C/K a G/K zamenené. Než napíšeš „pod písmenom nie je“, prejdi aj písmená, pod ktoré mohol pisár meno zaradiť.
+- **Kurent (nemecké novogotické písmo):** to isté, plné rozlíšenie a pruhy (`--sloupce`), prípadne rozrež stránku na štvrtiny `magick f.jpg -crop 1250x1650+X+Y +repage ctvrt.jpg`. Dopisované riadky sa ľahko prečítajú nesprávne – údaj z registra vždy over v matrike.
 - Priezvisko sa píše foneticky a v čase sa mení (Dvorszký / Dvorschak / Dvorský, Šaršon / Scharschon, Krupka / Kroupa). Hľadaj všetky varianty.
 - Priezviská žien: v maďarčine často s príponou `-né` (podľa manžela, napr. *Kovács Jánosné* = manželka Jána Kovácsa) alebo s dievčenským priezviskom (*született* / *szül.*); v nemčine bez „-ová“ (*Maria Novak*).
 - Mená v maďarčine: János = Ján, István = Štefan, József = Jozef, Ferenc = František, György = Juraj, Mihály = Michal, András = Andrej/Ondrej, Pál = Pavol, Mária = Mária, Erzsébet = Alžbeta, Katalin = Katarína, Anna, Ilona = Helena, Zsuzsanna = Zuzana.

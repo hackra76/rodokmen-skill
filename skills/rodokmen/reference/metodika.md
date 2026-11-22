@@ -107,7 +107,7 @@ Ostatné archívy sú väčšinou len na písomnú žiadosť – zapíš do `arc
 
 **Slovensko**
 - **Cirkevné matriky** (rím. kat., gréckokatolícke, evanjelické a.v., reformované, židovské) od 1592, dnes v štátnych archívoch
-  (Zbierka cirkevných matrík). Snímky a neúplný index (najmä krsty) na FamilySearch (*Slovakia Church and Synagogue Books, 1592–1935*), spravidla do ~1895.
+  (Zbierka cirkevných matrík). Snímky a neúplný index (najmä krsty) na FamilySearch (*Slovakia Church and Synagogue Books, 1592–1935*), spravidla do ~1895. Zápisy po roku 1895 v cirkevných knihách (niektoré siahajú do 1935) sú v archíve prístupné po 90 rokoch.
 - **Civilné (štátne) matriky** od 1. 10. 1895 (uhorský zákon), na matričnom úrade; do štátneho archívu prechádzajú až po 100 rokoch.
 - **Sčítanie 1869** na FamilySearch (*Slovakia, Census, 1869*): celé domácnosti s rokmi a miestami narodenia, náboženstvom
   a povolaním; len snímky bez menného registra a najmä z archívov Bytča, Banská Bystrica a Nitra (a priľahlých stolíc). Výborná náhrada za neindexované matriky.
@@ -152,7 +152,7 @@ Ostatné archívy sú väčšinou len na písomnú žiadosť – zapíš do `arc
 (ČR pozri `matriky.md`.) Počty rokov narodenia / sobáše / úmrtia:
 | krajina | lehota | počíta sa od | poznámka |
 |---|---|---|---|
-| **Slovensko** | 100 / 100 / 100 | posledného zápisu | potom prechádza do štátneho archívu; aj úmrtia po ~1926 sú na matričnom úrade |
+| **Slovensko** | štátne matriky (od 1895): 100 / 100 / 100 | posledného zápisu | do vtedy na matričnom úrade, len pre rodinu; **cirkevné knihy v štátnom archíve** sú archiválie – osobné údaje prístupné 90 rokov od zápisu, skôr so súhlasom alebo pre historický výskum s čestným vyhlásením (zákon 395/2002 Z. z., § 13) |
 | **Rakúsko** | 100 / 75 / 30 | zápisu (zákon) – diecézny archív Viedeň počíta od uzavretia knihy | 100 a 75 rokov len ak sa zápis netýka žijúcej osoby; po 1938 Standesamt |
 | **Nemecko** | 110 / 80 / 30 | roku registra | úmrtia Sonderstandesamt Bad Arolsen 80 rokov; skôr len priami príbuzní alebo právny záujem |
 | **Poľsko** | 100 / 80 / 80 | uzavretia knihy | do štátneho archívu do 2 rokov po lehote – online dostupnosť sa oneskoruje |
