@@ -62,8 +62,15 @@ Cieľ: vedieť čo najviac o 3–4 generáciách dozadu, než siahneš do matrí
 - Všetko zapíš: `data/udaje_od_rodiny.md` (kto čo povedal), osoby do `data/osoby.py` so stavom `fam`
   (formát v hlavičke súboru a v `reference/data.md`). Žijúci ľudia: len meno a rok narodenia.
 - **Rodinný strom** (GEDCOM `.ged`, záloha MyHeritage `.ftb`): `tools/ged_import.py`, `tools/ftb_export.py` – postup
-  v `reference/data.md` → Import rodinného stromu. Strom, ktorý si rodina vedie sama, má stav `fam`; cudzie stromy
+  v `reference/data.md` → Import rodinného stromu. Polia `ged`/`uid` z importu pri osobách nechaj (väzba na zlúčenie s MyHeritage). Strom, ktorý si rodina vedie sama, má stav `fam`; cudzie stromy
   z internetu (MyHeritage, Geni, FamilySearch, Smart Match) sú **len vodidlo**, stav `mh`, nikdy `doc`.
+- **Export do GEDCOM** (rodokmeň do MyHeritage, Gramps a iných programov; do vlastného stromu na MyHeritage
+  rozdielovo `--rozdil`, prehľad zmien prejdi s používateľom pred importom): `tools/ged_export.py` – postup
+  a súkromie v `reference/data.md` → Export do GEDCOM. **Pred spustením sa spýtaj, či exportovať aj žijúce osoby**
+  (predvolene nie: žijúci a nedávno zosnulí sú len „Žijúca / Chránená osoba“; áno = `--zijici`, vysvetli, že údaje dostane cieľová služba).
+  Export ponúkni sám, keď používateľ spomenie MyHeritage, Ancestry, Geni alebo test DNA; inak občas (na konci kola,
+  pri hotovej vetve) jednou vetou pripomeň, že export je možný. Nevnucuj ho. Zlúčenie s vlastným stromom na MyHeritage
+  (`--rozdil`) je pokročilý postup: používateľ potrebuje Family Tree Builder a kotvy v ňom spája ručne.
 
 ## Fáza 2 – Matriky, generácia po generácii
 Podrobný postup čítania: `reference/matriky.md`. Portály archívov: `reference/portaly.md`. Sporné stotožnenia, mŕtve body,
@@ -83,7 +90,7 @@ Základná slučka pre každú osobu:
    - **Východné Čechy:** ARON (SOA Zámrsk): `python -I -X utf8 tools/aron_search.py "Obec"`.
    - **Západné Čechy:** SOA Plzeň: `python -I -X utf8 tools/portafontium.py obec "Obec"` (alebo `fara <fara>`).
    - **Stredné Čechy, Morava a južné Čechy:** SOA Praha (eBadatelna), MZA Brno a SOA Třeboň len v prehliadači; ZA Opava cez `tools/soal_zoomify.py`.
-   - **Praha:** AHMP `tools/ahmp_search.sh` a policajné prihlášky `tools/policie_prihlasky.py`.
+   - **Praha:** AHMP `tools/ahmp_search.sh` (do 30. 11. 2026, potom prehliadač) a policajné prihlášky `tools/policie_prihlasky.py`.
    - **Rakúsko a Nemecko:** Matricula (`tools/matricula_dl.sh`). Sobáš hľadaj najprv vo farnosti nevesty; ak má zväzok register, začni ním.
 4. **Stiahni snímku** do `pracovni/<zvazok>/` a nechaj ju tam – pred ďalším stiahnutím sa pozri, či ju už nemáš (`tools/cache.py`).
    Nájdi zápis, **prečítaj ho sám zo snímky** (priblíž si výrez v plnom rozlíšení).
@@ -183,14 +190,16 @@ a `zdroje/` (výrezy pre web / plné rozlíšenie), `dokumenty/` (originály od 
 | `aron_search.py`, `aron_img.py` | ARON (SOA Zámrsk): hľadanie zväzkov; snímka, trvalý odkaz, zápis zväzku |
 | `portafontium.py` | SOA Plzeň (Porta fontium) bez prehliadača |
 | `ebadatelna.py` | SOA Praha: trvalý odkaz, náhľad a výrez zo snímky uloženej z prehliadača (sťahovať nesmie) |
-| `ahmp_search.sh`, `ahmp_scan.py` | matriky Prahy (AHMP) |
+| `ahmp_search.sh`, `ahmp_scan.py` | matriky Prahy (AHMP) – len do 30. 11. 2026, potom prehliadač (`portaly.md`) |
 | `policie_prihlasky.py` | pražské policajné prihlášky 1850–1914 |
 | `soal_zoomify.py` | snímka SOA Litoměřice (knihu nájdi v prehliadači); ZA Opava len v prehliadači (`portaly.md`) |
 | `matricula_dl.sh`, `matricula_batch.sh` | snímky z Matriculy (Rakúsko, Bavorsko, Poľsko…) |
 | `anno.py`, `anno_snap.py`, `kramerius.py` | noviny: ANNO (rakúske, `--ztraty` = zoznamy strát 1914–1919), Kramerius (české) |
 | `mapa_knihy.py` | mapa knihy po obciach a montáž stĺpca mien (`matriky.md`) |
+| `folio.py` | fólio alebo strana → číslo snímky z niekoľkých známych dvojíc (`matriky.md`) |
 | `cache.py` | zdieľaná medzipamäť snímok; uloženie snímky z prehliadača |
-| `ged_import.py`, `ftb_export.py` | rodinný strom (GEDCOM, záloha MyHeritage) – `reference/data.md` |
+| `ged_import.py`, `ftb_export.py` | rodinný strom (GEDCOM, záloha MyHeritage); `--ged-id` väzba osôb na strom (`ged`, `uid`) – `reference/data.md` |
+| `ged_export.py` | export rodokmeňa do GEDCOM (ZIP s obrázkami, `--slozka` rozbalený; do MyHeritage s obrázkami len cez Family Tree Builder) – `reference/data.md` |
 | `vyrez.py`, `ramecek.py`, `overit.py` | výrez zápisu (zlomky stránky), rámček (zlomky výrezu, `--pozn` poznámka), overenie čítania na dvoch poloviciach |
 | `zapis.py` | zápis do `data/*.json` a odkazov `r` v `osoby.py` bez zmeny formátu |
 | `mista.py` | miesta pre mapu (OpenStreetMap) |

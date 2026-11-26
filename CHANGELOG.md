@@ -6,6 +6,40 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.11.1 – 25. 11. 2026
+
+Opravná verzia: drobné opravy nástrojov a nový pomocník pre skok na folio v knihe.
+
+**Nové**
+- `folio.py` – z 2–3 dvojíc snímka=folio, ktoré už v knihe poznáš, odhadne snímku pre hľadané folio alebo stranu (`--pagina`); zvládne aj knihy, kde sa posun medzi foliom a snímkou mení oddiel od oddielu (knihy po dedinách, vlepené listy).
+
+**Opravy**
+- `vyrez.py` odmietne vstup, ktorý je zároveň jeho výstupom (`zdroje/<klíč>.jpg`) – predtým ho prepísal výrezom a ďalšia oprava orezávala už orezaný obrázok.
+- `mista.py` pri chybe geokodéra (HTTP 5xx, 629, výpadok siete) raz počká a skúsi to znova; keď to nepomôže, uloží dovtedy dohľadané miesta a skončí jednou zrozumiteľnou vetou namiesto výpisu chyby. Malú osadu, ktorú OpenStreetMap nenájde, pridá `mista.py pridej "Názov" --souradnice 49.6512,15.2031`.
+
+**Návody**
+- Upresňujúce úpravy v `portaly.md` a `matriky.md`.
+
+## 0.11.0 – 24. 11. 2026
+
+Hlavné zmeny: **export rodokmeňa do GEDCOM** (aj do vlastného stromu na MyHeritage) a nový postup pre **ZA Opava a AHMP Praha**, ktoré nástroje ani Playwright nepúšťajú – čítanie v prehliadači (Chrome), celá snímka z medzipamäte prehliadača.
+
+**Nové**
+- Export do GEDCOM 5.5.1 (`tools/ged_export.py`) – osoby, zápisy s citáciami a výrezmi, zväzky, miesta aj dokumenty; ZIP s obrázkami alebo rozbalený priečinok pre Family Tree Builder (cesta do MyHeritage aj s obrázkami). Žijúci a nedávno zosnulí sú len „Žijúca / Chránená osoba“, ak používateľ výslovne nechce inak. Agent export ponúkne sám, keď spomeniete MyHeritage, Ancestry, Geni alebo test DNA (#246, #33; vďaka Tomášovi Krausovi).
+- Zlúčenie s vlastným stromom na MyHeritage: osoby si pamätajú ID z importovaného stromu a `ged_export.py --rozdil` vyvezie len nových predkov a miesta napojenia, s prehľadom na kontrolu pred importom do Family Tree Builderu (#247).
+- `cache.py z-chromu` zloží celú snímku ZA Opava alebo AHMP z dlaždíc, ktoré si prehliadač snímok sám načítal do medzipamäte Chromu – archív nedostane žiadny dotaz navyše.
+
+**Opravy**
+- Brzda už nezastaví Českú digitálnu knižnicu (`api.ceskadigitalniknihovna.cz`) kvôli 403 pri neverejnom diele.
+- `ahmp_scan.py` a `ahmp_search.sh` po sebe mažú dočasné priečinky – v `/tmp` ich predtým zostávali tisíce (#220).
+- `napady.py` už neberie dátum zdroja v zátvorke za dátum udalosti („dožil sa 131 rokov“).
+- Strážca siete pozná aj `python3.11` a podobné.
+- `policie_prihlasky.py` nájde aj karty s príponou `.JPG`.
+
+**Návody**
+- **ZA Opava:** len v prehliadači (Playwright od novembra ochrana proti robotom nepustí). Čítanie zo snímky obrazovky priblíženého zápisu, celá snímka voliteľne z medzipamäte prehliadača. Tlačidlo „Uložiť obrázok“ v badateľni nefunguje (chyba na strane archívu).
+- **AHMP Praha:** starý katalóg `katalog.ahmp.cz` archív 30. 11. 2026 ukončuje – dovtedy fungujú nástroje, potom nový Archívny katalóg `digi.ahmp.cz` len v prehliadači (rovnaký postup ako ZA Opava).
+
 ## 0.10.2 – 16. 11. 2026
 
 Opravná verzia: bezpečnejšie založenie a aktualizácia projektu, správna požiadavka na Node.js a pravidlá, aby chybné „nie je tam“ od pomocníka neschovalo predka.

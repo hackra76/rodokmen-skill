@@ -27,7 +27,7 @@ Python z python.org po inštalácii nemá certifikáty (`CERTIFICATE_VERIFY_FAIL
 Potrebuješ ho pre archívy a portály, ktoré sťahovacie nástroje nepúšťajú (SOA Praha, MZA Brno, SOA Třeboň, ZA Opava, hľadanie v SOA Litoměřice, FamilySearch za prihlásením).
 - V **Antigravity** použi vstavaný prehliadač (`/browser`, browser plugin) alebo MCP server Playwright / Chrome DevTools.
 - V **Claude Code**, ak chýbajú nástroje `mcp__…playwright…`, ponúkni doplnok Playwright: `/plugin install playwright@claude-plugins-official` (alebo Claude in Chrome `/chrome`); postupy v `portaly.md` sú odskúšané najmä s Playwrightom (snímka obrazovky do súboru).
-- Bez prehliadača nech používateľ posiela snímky obrazovky sám (ulož do `pracovni/`).
+- Bez prehliadača nech používateľ posiela snímky obrazovky sám (ulož do `pracovni/`). **ZA Opava** a nový katalóg **AHMP** (`digi.ahmp.cz`) idú len v používateľovom prehliadači (Chrome; Playwright tamojšia ochrana proti robotom od 11/2026 nepustí).
 
 ## Založenie projektu
 1. Spýtaj sa, kde má projekt byť (navrhni `~/Rodokmen` alebo priečinok v scratchi), a založ ho: `python -I -X utf8 SKILL_DIR/tools/novy_projekt.py <priečinok>`.

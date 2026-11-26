@@ -123,10 +123,12 @@ Portály často opakovane sťahujú rovnaké dáta. Na úsporu siete a ochranu p
 - Uloženie priblíženého výrezu ako snímka obrazovky.
 - **Pozor:** Doména `actapublica.eu` nepatrí archívu MZA a je zablokovaná. Používaj výhradne `www.mza.cz/actapublica`.
 
-### AHMP Praha – `tools/ahmp_search.sh`, `tools/ahmp_scan.py`
-- `bash tools/ahmp_search.sh "Smíchov"` → zoznam zväzkov.
-- `python -I -X utf8 tools/ahmp_scan.py <XID> <snimok> pracovni/x.jpg [1] [x0,y0,x1,y1]`.
-- Trvalý odkaz: `https://katalog.ahmp.cz/pragapublica/permalink?xid=<XID>&scan=<N>`.
+### AHMP Praha – do 30. 11. 2026 `tools/ahmp_search.sh`, `tools/ahmp_scan.py`, potom len v prehliadači (Chrome)
+- **Starý katalóg `katalog.ahmp.cz` archív 30. 11. 2026 ukončuje** (nástroje potom skončia hláškou). Dovtedy:
+  - `bash tools/ahmp_search.sh "Smíchov"` → zoznam zväzkov.
+  - `python -I -X utf8 tools/ahmp_scan.py <XID> <snimok> pracovni/x.jpg [1] [x0,y0,x1,y1]`.
+  - Trvalý odkaz: `https://katalog.ahmp.cz/pragapublica/permalink?xid=<XID>&scan=<N>`.
+- **Nový Archívny katalóg `https://digi.ahmp.cz/pragapublica/`** – rovnaký softvér ako ZA Opava (platí tamojší postup a pasce: `showZoomifySeparate`, tlačidlo „Uložiť obrázok“ nefunguje). Nástroje nepúšťa (`robots.txt` „Disallow: /“, ochrana proti robotom). Čítaj zo snímky obrazovky priblíženého zápisu, celý snímok zloží `cache.py z-chromu` (dlaždice z `digi-images.ahmp.cz` drží Chrome len **1 hodinu** – skladaj hneď po prejdení stránky). Správnu farnosť nájdeš podľa zoznamov na https://www.ahmp.cz/index.html?mid=75.
 
 ### SOA Litoměřice – `tools/soal_zoomify.py`
 - Digitálna bádateľňa vyžaduje počiatočné overenie v prehliadači.
@@ -134,10 +136,11 @@ Portály často opakovane sťahujú rovnaké dáta. Na úsporu siete a ochranu p
 - Snímku stiahni nástrojom: `python -I -X utf8 tools/soal_zoomify.py "<cela_adresa>" 0 pracovni/x.jpg`.
 - Pozor: po cca 100 požiadavkách portál blokuje na 30 minút.
 
-### ZA Opava – len v prehliadači, najlepšie Playwright
+### ZA Opava – len v prehliadači (Chrome)
 - Portál `https://digi.archives.cz/da/` má ochranu proti robotom (Radware) a **od novembra 2026 nepúšťa nástroje ani k obrázkom** (`robots.txt` „Disallow: /“, `images.archives.cz` vracia skriptom 403/404) – `soal_zoomify.py`, `curl` ani WebFetch nepoužívaj, brzda ich zastaví.
-- **Odporúčaný prehliadač je Playwright** – len v ňom možno snímku uložiť celú z dlaždíc (`cache.py uloz` podporuje `showZoomifySeparate…myImageUuid=…`, pri opakovaní doplní len chýbajúce dlaždice). V Chrome / vstavanom prehliadači ulož snímku obrazovky priblíženého zápisu, prípadne nech snímku uloží používateľ.
-- **Pozor na blokovanie:** pauza aspoň 5 s medzi stránkami, žiadne `fetch` na stránke, žiadne slučky. Denný limit je zhruba **50 snímok** (po prvom odmietnutí v ten deň skonči: `python -I -X utf8 tools/slusne.py zastav digi.archives.cz "denny limit"`). „Server Exception“ hneď po CAPTCHA nie je limit – znova otvor stránku alebo reštartuj prehliadač.
+- **Podmienky archívu:** úvodná stránka bádateľne uvádza, že aplikácia nie je určená na automatizované prezeranie a vyťažovanie dát softvérovými nástrojmi. Vysvetli to používateľovi a nechaj rozhodnúť jeho; keď nesúhlasí, použi inú cestu (FamilySearch, alebo číta používateľ sám).
+- **Prehliadač: Chrome** (Playwright od novembra 2026 Radware odhalí a po CAPTCHA sa overenie točí donekonečna; vstavaný prehliadač archív odmietne hneď). Čítaj zo **snímky obrazovky priblíženého zápisu** (predvolene), celý snímok voliteľne z medzipamäte prehliadača cez `cache.py z-chromu "<adresa showZoomifySeparate…>" <Z.imagePath> <W>x<H> pracovni/x.jpg --nahled pracovni/nahled.jpg` (dlaždice načítané pri prechádzaní stránky v Chrome drží Chrome 10 hodín na disku).
+- **Pozor na blokovanie:** pauza aspoň 5 s medzi stránkami, žiadne `fetch` na stránke, žiadne slučky. Denný limit je zhruba **50 snímok** (hlásenia používateľov bývajú aj nižšie, 20–40 snímok za 2–3 dni – po prvom odmietnutí skonči: `python -I -X utf8 tools/slusne.py zastav digi.archives.cz "denny limit"`). „Server Exception“ hneď po CAPTCHA nie je limit – znova otvor stránku alebo zatvor a znova otvor kartu.
 - **To isté na FamilySearch:** matriky ZA Opava (*Czech Republic, Church Books, 1552–1981*) a pozemkové knihy (*Land Records, 1450–1889*) sú na FamilySearch v plnom rozlíšení a bez CAPTCHY (vždy porovnaj stránku s archívom, čísla snímok sa líšia).
 
 ### Pražské policajné prihlášky 1850–1914 (Národní archiv) – `tools/policie_prihlasky.py`

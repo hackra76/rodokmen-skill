@@ -34,6 +34,8 @@ P = {
   na susednom čísle (manžel 2k, manželka 2k+1, aj cez `SAME`). Pri `doc` hlási `č.`, ktoré nie je v žiadnom citovanom
   zápise (`shrnuti`, prepis) ako číslo domu (`č. 23`, `čp. 23`, `No 23`, `N. 23`, `[Dům] 23`, `z Ostřetína 23`; dátum, vek ani
   číslo zápisu, strany či snímky neplatia); číslo prevzaté odinakiaľ označ vo fakte zdrojom: `* 1862 Ostřetín č. 23 (podľa stromu)`.
+- `ged`, `uid` – ID osoby v pôvodnom strome (GEDCOM z MyHeritage…) a jeho `_UID`; dopĺňa `ged_import.py`
+  (`--osoby`, `--ged-id`) alebo `zapis.py ged`, ručne ich nemeň.
 - `r` kľúče zápisov zo `zaznamy.json`; pridávaj ich cez `python -I -X utf8 tools/zapis.py odkaz <číslo> <kľúč> [<kľúč> …]` (u `SIDE`
   miesto čísla časť mena) – nástroj zachová zvyšok súboru a overí, že zápis existuje. `st` pozri `matriky.md`: `doc` prečítané v matrike, `prob` pravdepodobné,
   `fam` od rodiny (aj strom, ktorý si rodina vedie sama, napr. GEDCOM z jej MyHeritage), `mh` cudzí strom z internetu, `unk`.
@@ -105,6 +107,13 @@ v `web/src/data/site.json` (`people`). Pri premenovaní osoby sa slug zmení –
   vypíše predkov s číslami, všetky udalosti a poznámky a **front zápisov** (najmladšia známa udalosť pri každom predkovi,
   a či je už v archíve). `--osoby` vytvorí kostru pre `osoby.py`. Poznámky v strome bývajú plné rodinných historiek –
   prečítaj ich a vyťaž do `udaje_od_rodiny.md`.
+- **Väzba na pôvodný strom** (pre neskoršie zlúčenie s MyHeritage): kostra z `--osoby` má pri každej osobe `ged="@I…@"`
+  (ID v strome) a `uid` (`_UID`) – **nemaž ich**, ani pri úpravách osoby. Pôvodný `.ged` nechaj v `dokumenty/` a do
+  `data/STAV.md` zapíš jeho názov a dátum stiahnutia. Projekt, ktorý strom importoval skôr (bez `ged`):
+  `python -I -X utf8 tools/ged_import.py dokumenty/strom.ged "Východisková osoba" --ged-id` – rovnaké číslo = rovnaká osoba, nástroj
+  overí meno (aj priezvisko po sobáši z „provd.“ / „vyd.“) a rok narodenia (±1). Zhody zapíš pridaním `--zapisat`; nezhody ukáž
+  používateľovi (iná osoba v strome, alebo len iný pravopis?) a potvrdené zapíš `python -I -X utf8 tools/zapis.py ged <číslo> <@I…@> [<uid>]`.
+  Novo zistení predkovia `ged` nemajú – to je v poriadku, pri zlúčení budú nové osoby (`kontrola.py` ich vypíše ako informáciu).
 - Starší strom z **Brother's Keeper** (kódovanie ANSI a slovenské/české dátumy „SRPEN 1945“ nástroj prevedie sám): miesta tam bývajú
   v 6. páde („Táboře“) – do `osoby.py` ich prepíš do 1. pádu. Koreňom takého stromu často nie je používateľ, ale jeho
   deti (oba rody) – východiskovú osobu preto vyber menom.
@@ -117,3 +126,34 @@ v `web/src/data/site.json` (`people`). Pri premenovaní osoby sa slug zmení –
   najcennejšie rodinné doklady.
 - Údaje zo stromov (aj Smart Match) sú len vodidlo k zápisu – dátum a číslo domu ťa dovedú na stranu, ale **mená vždy
   over v zápise v matrike** (skutočná chyba: „sobáš“ zo Smart Match bol iný pár z rovnakého domu).
+
+## Export do GEDCOM
+`python -I -X utf8 tools/ged_export.py` → `pracovni/rodokmen.zip`: `rodokmen.ged` (GEDCOM 5.5.1, UTF-8) a priečinok `media/`
+s výrezmi zápisov, rodinnými fotkami a portrétmi (dokument s „portrét“ v názve a jednou osobou je jej hlavná fotka). ZIP sa **rozbalí** (`rodokmen.ged` a `media/` vedle seba) a importuje
+sa `.ged` – obrázky si program načíta podľa relatívnych ciest (Gramps áno, **Family Tree Builder nie**). **Pre import
+rovno použi `--slozka`**: nástroj zapíše rozbalený priečinok `pracovni/rodokmen/` (s `--koren 3`
+`pracovni/rodokmen_koren3/`), ZIP nevznikne a cesty k obrázkom sú **absolútne** – Family Tree Builder ich načíta.
+Priečinok pred importom nepresúvaj (po presune export zopakuj). Výrez zápisu je v citácii pri udalosti a so `--slozka`
+aj priamo pri osobe (FTB obrázky z citácií zahodí – formulár citácie pole pre obrázok nemá). So `--slozka` je navyše
+zdrojom jeden zápis (titul „zápis, zväzok, snímka“, archív zväzku) s výrezom – FTB ho ukáže v „Zdrojoch fotografií“;
+bez `--slozka` je zdrojom zväzok. Súbor v priečinku je UTF-8 s BOM a CRLF – bez BOM FTB zle prečíta cestu
+s diakritikou a obrázky nenačíta. Obrázky v priečinku sú v plnom rozlíšení zo `zdroje/` (inak `vyrezy/`),
+`--plne-rozliseni` je pri `--slozka` zbytočné. Portrét je v priečinku aj osobnou fotkou FTB (okienko osoby v strome):
+dvojica `OBJE` s `_PRIM_CUTOUT`/`_CUTOUT`/`_PARENTRIN`, čísla fotiek `MH:P500001…` a `RIN MH:I<číslo>` pri osobách; `_PHOTO_RIN` a `_FILESIZE` má každý obrázok (inak ich FTB nenačíta).
+- **MyHeritage s obrázkami:** len cez desktopový **Family Tree Builder** (zadarmo): export s `--slozka`, File → Import GEDCOM →
+  `rodokmen.ged` z toho priečinka (z ručne rozbaleného ZIPu FTB obrázky nenačíta – „Failed to Load Image“) → nový projekt (alebo „Merge into project“), **FTB reštartovať** (obrázky vidno až po reštarte), skontrolovať fotky pri osobách, potom **Sync** – strom aj obrázky sa nahrajú na web. Web MyHeritage prijíma len `.ged` (ZIP odmietne) a obrázky z GEDCOM nenačíta nikdy (súbor obsahuje len odkazy na ne); nahratie len `.ged` na web = strom bez obrázkov, fotky potom len ručne.
+  Pre MyHeritage exportuj s **`--cp-v-miste`**: súpisné číslo ide aj do miesta udalosti („Holice čp. 112, okres …“),
+  pretože adresu (`ADDR`) pri narodení, sobáši a úmrtí MyHeritage nezobrazí.
+- **Gramps:** importovať rozbalený `.ged`.
+Voľby: `--bez-obrazku` (len `pracovni/rodokmen.ged`), `--plne-rozliseni` (aj výrezy zo `zdroje/`), `--vystup <subor>`,
+`--koren <číslo>` (len táto osoba a jej predkovia, napr. `--koren 3` = maminina strana ako samostatný strom). Existujúci súbor nástroj neprepíše (len s `--prepsat`), do `web/` nezapíše a stráži príponu (`.zip`, s `--bez-obrazku` `.ged`).
+- **Súkromie:** žijúci (poznámka „Žijúca…“, bez úmrtia a narodenia v posledných 100 rokoch) a zosnulí pred menej než 30 rokmi zostanú len ako „Žijúca osoba“, resp. „Chránená osoba“ pri zosnulých (väzby bez údajov, fotiek a zápisov).
+- **Pred exportom sa vždy spýtaj, či má export obsahovať aj žijúce osoby** (a kam súbor pôjde). Predvolená odpoveď je „nie“; `--zijici` použi len na výslovné „áno“.
+
+### Zlúčenie so stromom na MyHeritage (rozdielový export)
+Keď má používateľ vlastný strom na MyHeritage (stiahnutý `dokumenty/strom.ged`) a chce do neho dostať, čo skill zistil, **neposielaj celý export** – vznikol by druhý strom alebo stovky duplicít. Postup cez **Family Tree Builder** (FTB):
+1. **Čerstvý GEDCOM z FTB** → uložiť do `dokumenty/` ako `strom_<datum>.ged`. Väzba osôb na strom (`ged` pri osobách): `ged_import.py dokumenty/strom.ged "Východisková osoba" --ged-id --zapisat`; nezhody prejdi s používateľom.
+2. `python -I -X utf8 tools/ged_export.py --rozdil dokumenty/strom.ged --slozka --cp-v-miste` → `pracovni/rozdil/` (`rodokmen.ged` + `media/`) a **prehľad `pracovni/rozdil_zmeny.md`**. S `--se-zmenenymi` idú do súboru aj osoby zo stromu s novými zápismi a obrázkami.
+3. **Prejdi s používateľom prehľad pred importom**, hlavne „POZOR“ (rozpory dát, nová osoba na mieste existujúcej).
+4. Používateľ vo FTB (predom Súbor → Záloha): Import GEDCOM → **Merge into project** → reštart FTB → spojiť kotvy podľa prehľadu (Nástroje → Kontrola duplicít ~40 %, zvyšok ručne) → Sync.
+5. Po Sync znova Export GEDCOM z FTB do `dokumenty/` (`strom_<datum>.ged`), znova `--ged-id --zapisat` a do `data/STAV.md` zapísať, ktorý strom platí.
