@@ -6,6 +6,16 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.1 – 2026-12-08
+
+- **Export GEDCOM (`ged_export.py`) a import (`ged_import.py`):** čistejší export bez mien v miestach a bez hádania miesta sobáša, príčina úmrtia len pri výslovnom `příčina:` / `príčina:`, ochrana osôb bez rokov, dátumy s `(?)` a mesiacmi slovami, čp./č. v adrese.
+- **Jednotný tvar faktov (`kontrola.py`):** kontrola čiarky medzi miestom a partnerom pri sobášoch (`× dátum miesto, partner`) a medzi obcou a doplnkom pri `*`/`†` (`† dátum miesto, doplnok`).
+
+## 0.12.0 – 2026-12-08
+
+- **Web na bežnom hostingu s Apache (`npm run pripravit-apache`):** generovanie brány `.htaccess` (`apache.sablona.htaccess`, `scripts/apache.mjs`) a Windows oprava v `overit.mjs`.
+- **Hlídač siete a brzda (`hlidac_site.py`, `slusne.py`):** blokovanie `WebFetch` na weby archívov, opravy brzdy na Windows (`#254`), tempo v prehliadači aspoň 10 s, limit MZA 10–15 snímok denne a zákaz inej siete/VPN po blokácii.
+
 ## 0.11.1 – 25. 11. 2026
 
 Opravná verzia: drobné opravy nástrojov a nový pomocník pre skok na folio v knihe.

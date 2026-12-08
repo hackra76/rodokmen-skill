@@ -15,7 +15,8 @@ a prekladom), stránka osoby, rodiny, „Čo hľadáme“, výskumný denník, v
 | `npm run dev` | vývojový režim pri úpravách vzhľadu |
 | `npm run nasadit-cloudflare` | dáta + build + nahratie na Cloudflare Workers (odporúčané) |
 | `npm run nasadit` | dáta + build + nahratie na Netlify (alternatíva) |
-| `npm run overit` | kontrola nasadeného webu bez prihlásenia (rodinná otázka × ochrana tímu Netlify / Cloudflare) |
+| `npm run pripravit-apache` | dáta + build + brána `dist/.htaccess` pre bežný hosting s Apache (nahratie cez FTP robí používateľ) |
+| `npm run overit` | kontrola nasadeného webu bez prihlásenia (rodinná otázka × ochrana tímu Netlify / Cloudflare); inde `-- --url https://…` |
 
 Náhľad spúšťaj na pozadí a používateľovi pošli odkaz. Vzhľad si over sám (snímka obrazovky cez prehliadač, ak je k dispozícii).
 
@@ -129,6 +130,9 @@ Farby rodov sú v `tools/export_web.py` (`LINE_COLORS`) a `tools/fan_chart.py` (
 
 ## Vejár ako plagát
 `python -I -X utf8 tools/fan_chart.py vystupy/` → SVG a HTML (a PNG, ak je nainštalovaný Google Chrome alebo Microsoft Edge) na tlač.
+
+## Vlastný server (Apache)
+- **Bežný hosting s Apache** (webhosting cez FTP/SFTP, NAS Synology Web Station): `cd web && npm run pripravit-apache` zostaví web a do `dist/` pridá bránu `.htaccess` (rodinná otázka ako na Cloudflare). Používateľ nahrá **celý obsah `dist/` aj so skrytým `.htaccess`** do koreňa domény alebo subdomény (nie do podzložky). Brána potrebuje `mod_rewrite` a povolený `.htaccess`. **Po každom nahratí** spusti `npm run overit -- --url https://…`: ak hosting `.htaccess` ignoruje, kontrola to ohlási. Iný server bez Apache bránu nemá – web so žijúcimi tam nenahrávaj.
 
 ## Aktualizácia staršieho projektu
 Znova spusti `python -I -X utf8 SKILL_DIR/tools/novy_projekt.py <priečinok projektu>`. Dáta (`data/`, výrezy) zostanú. Projekt má

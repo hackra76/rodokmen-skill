@@ -116,12 +116,13 @@ Portály často opakovane sťahujú rovnaké dáta. Na úsporu siete a ochranu p
 - Skriptom je povolené **iba hľadanie kníh**:
   `python -I -X utf8 tools/slusne.py curl -s "https://www.mza.cz/actapublica/matrika/hledani?typ=obec&search_by_obec=<obec>&page=<n>"`
   (limit brzdy 1 dotaz za 4 s).
-- Zobrazenie matrík a snímky rob výhradne v prehliadači: listuj v otvorenej relácii (`viewer.goToPage(n-1)`), návrat späť ide z cache prehliadača.
-- **Prehliadač: Playwright** (uloží snímku do súboru). **Vstavaný prehliadač Claude desktop pre MZA nepoužívaj** – podľa hlásení používateľov dostáva na snímky 403 aj po dni pauzy, zatiaľ čo bežný prehliadač prejde. Bez Playwrightu nech používateľ otvorí snímku vo svojom prehliadači a pošle snímky obrazovky sám (celá dvojstrana na orientáciu, potom priblížený zápis – koliesko myši, macOS Cmd+Shift+4, Windows Win+Shift+S) a ulož ich do `pracovni/`.
-- **Blokácia snímok (403):** MZA po zhruba 45–60 snímkach za deň (počíta sa každé priblíženie – sťahuje nové dlaždice) prestane vydávať obraz: stránka aj overenie prejdú, ale snímka zostane biela a dlaždice vracajú 403. **Nie je to pomalé načítanie – okamžite prestaň**, neskúšaj znova a povedz to používateľovi. Blokácia trvala aj na druhý deň; ďalší deň skús najviac jednu snímku.
-- Dlaždica vracajúca **410** nie je blokácia – vypršal token v adrese; stačí znova otvoriť rovnakú adresu snímky (`?image=…jp2`).
-- Uloženie priblíženého výrezu ako snímka obrazovky.
-- **Pozor:** Doména `actapublica.eu` nepatrí archívu MZA a je zablokovaná. Používaj výhradne `www.mza.cz/actapublica`.
+- Zobrazenie matrík a snímky rob výhradne v prehliadači: listuj v otvorenej relácii (`viewer.goToPage(n-1)`), návrat späť ide z cache prehliadača. Tempo u MZA aspoň **15 s** medzi snímkami (každé priblíženie sťahuje nové dlaždice), len stránky, ktoré naozaj čítaš.
+- **Limit: počítaj len s 10–15 snímkami denne.** Limit je na IP adresu (zdieľaný v sieti) a počíta aj priblíženie. Pred začiatkom si s používateľom vyber len potrebné snímky.
+- **Prehliadač: Playwright / Chrome** (uloží snímku do súboru). **Vstavaný prehliadač Claude desktop pre MZA nepoužívaj** – podľa hlásení používateľov dostáva na snímky 403 aj po dni pauzy, zatiaľ čo bežný prehliadač prejde. Bez Playwrightu nech používateľ otvorí snímku vo svojom prehliadači a pošle snímky obrazovky sám (celá dvojstrana na orientáciu, potom priblížený zápis – koliesko myši, macOS Cmd+Shift+4, Windows Win+Shift+S) a ulož ich do `pracovni/`.
+- **Blokácia snímok (403/429):** stránka aj overenie prejdú, ale snímka zostane biela a dlaždice vracajú 403 alebo 429. **Nie je to pomalé načítanie – okamžite prestaň**, neskúšaj znova a povedz to používateľovi. MZA počíta za dlhšiu dobu; pauza aspoň celý deň, potom skús najviac jednu snímku. **Inú sieť, VPN ani mobilné dáta po blokácii nikdy** – stopka platí pre archív, nepre pripojenie.
+- Dlaždica vracajúca **410** není blokácia – vypršal token v adrese; stačí znova otvoriť rovnakú adresu snímky (`?image=…jp2`).
+- Trvalý odkaz = adresa v prohlížeči `…/matrika/detail/<id>?image=<soubor>.jp2` (soubor končí číslem snímku × 10: snímek 16 → `…-00160.jp2`). Svazek do `svazky.json` přes `zapis.py` (Ostatní portály, krok 4).
+- **Pozor:** Doména `actapublica.eu` nepatrí archívu MZA a je zablokovaná. Používaj výhradne `www.mza.cz/actapublica`. Keď MZA nejde otvoriť vôbec od začiatku (typicky cez VPN), nech používateľ skúsi VPN vypnúť – po blokácii nie.
 
 ### AHMP Praha – do 30. 11. 2026 `tools/ahmp_search.sh`, `tools/ahmp_scan.py`, potom len v prehliadači (Chrome)
 - **Starý katalóg `katalog.ahmp.cz` archív 30. 11. 2026 ukončuje** (nástroje potom skončia hláškou). Dovtedy:

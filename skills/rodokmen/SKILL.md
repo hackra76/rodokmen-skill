@@ -66,7 +66,7 @@ Cieľ: vedieť čo najviac o 3–4 generáciách dozadu, než siahneš do matrí
   z internetu (MyHeritage, Geni, FamilySearch, Smart Match) sú **len vodidlo**, stav `mh`, nikdy `doc`.
 - **Export do GEDCOM** (rodokmeň do MyHeritage, Gramps a iných programov; do vlastného stromu na MyHeritage
   rozdielovo `--rozdil`, prehľad zmien prejdi s používateľom pred importom): `tools/ged_export.py` – postup
-  a súkromie v `reference/data.md` → Export do GEDCOM. **Pred spustením sa spýtaj, či exportovať aj žijúce osoby**
+  a súkromie v `reference/data.md` → Export do GEDCOM. Predtým spusti `kontrola.py` a oprav tvar faktov (čiarka, obec v `mista.json`). **Pred spustením sa spýtaj, či exportovať aj žijúce osoby**
   (predvolene nie: žijúci a nedávno zosnulí sú len „Žijúca / Chránená osoba“; áno = `--zijici`, vysvetli, že údaje dostane cieľová služba).
   Export ponúkni sám, keď používateľ spomenie MyHeritage, Ancestry, Geni alebo test DNA; inak občas (na konci kola,
   pri hotovej vetve) jednou vetou pripomeň, že export je možný. Nevnucuj ho. Zlúčenie s vlastným stromom na MyHeritage
@@ -126,10 +126,10 @@ Archívy blokujú IP adresu po sérii rýchlych dopytov (MZA aj na hodiny, ZA Op
 - **Sieť len cez brzdu, aj u pomocníkov:** vlastný skript `python -I -X utf8 tools/slusne.py pracovni/x.py …`, curl
   `python -I -X utf8 tools/slusne.py curl …` (jedna adresa na príkaz), shellový skript `python -I -X utf8 tools/slusne.py bash pracovni/x.sh`.
   Priame `curl`/`wget` má projekt zakázané (`hooks.json`, `.agents/hooks.json`, `.claude/settings.json`, `AGENTS.md`); aj lokálny náhľad skúšaj cez `slusne.py curl`.
-- **Hláška „slusne: … je zastavený“ (kód 3)** = archív dal najavo preťaženie (429/503/403). Neskúšaj to znova, neobchádzaj to, povedz to používateľovi a rob inú prácu. Stav: `slusne.py stav` (odblokovanie po vlastnej chybe adresy: `slusne.py odblokuj`).
+- **Hláška „slusne: … je zastavený“ (kód 3)** = archív dal najavo preťaženie (429/503/403). Neskúšaj to znova, neobchádzaj to (iný nástroj, prehliadač, iná sieť, VPN, mobilné dáta), povedz to používateľovi a rob inú prácu. Stav: `slusne.py stav` (odblokovanie po vlastnej chybe adresy: `slusne.py odblokuj`).
 - **Výpadky** (večer/v noci, údržba, expirovaný certifikát): brzda po 3 neúspešných spojeniach web zastaví. Prepni na iný archív. Kontrolu certifikátu nikdy nevypínaj.
-- **V prehliadači brzda neplatí, stráž sa sám:** pri cielenom hľadaní aspoň 5 s medzi stránkami, pri listovaní 10 s (prípadne prísnějšie tempo z `portaly.md`). Na jednom archíve len jeden prehliadač, žiadni pomocníci, žiadne súbežné `Promise.all` ani slučky cez celé zväzky.
-- **Archív môže zablokovať aj prehliadač** (403): pri 403, 429 alebo 503 hneď skonči, zapíš to brzde (`python -I -X utf8 tools/slusne.py zastav <web> "HTTP 403 v prehliadači"` – zastaví aj skripty a pomocníkov), povedz to používateľovi a v ten deň na tom archíve nepokračuj. Ak nejde ani prehliadač, nech používateľ snímku uloží do `pracovni/` sám.
+- **V prehliadači brzda neplatí, stráž sa sám:** medzi načítaním dvoch stránok alebo snímok archivu (aj priblíženie, ktoré stiahne nové dlaždice) aspoň **10 s** (prípadne prísnejšie tempo z `portaly.md`). Čakaj **výslovným krokom**, nie odhadom (napr. `schedule` / čakanie). Stránka s náhľadmi (miniatúry celej knihy) je toľko požiadaviek, koľko má miniatúr – otváraj ju len výnimočne. Na jednom archíve len jeden prehliadač, žiadni pomocníci v prehliadači, žiadne súbežné `Promise.all` ani slučky cez celé zväzky.
+- **Archív môže zablokovať aj prehliadač** (403): pri 403, 429 alebo 503 hneď skonči, zapíš to brzde (`python -I -X utf8 tools/slusne.py zastav <web> "HTTP 403 v prehliadači"` – zastaví aj skripty a pomocníkov), povedz to používateľovi a v ten deň na tom archíve nepokračuj (ani z inej siete). Ak nejde ani prehliadač, nech používateľ snímku uloží do `pracovni/` sám.
 - **Na jeden archiv najviac jeden pomocník.** Viac projektov na jednom počítači má jednu IP adresu.
 - **Medzipamäť obrázkov:** čo sa stiahne cez brzdu, uloží sa (`tools/cache.py`, `cache.py stats` ukáže úsporu). Snímky eBadatelny a FamilySearch ukladaj z prehliadača (`portaly.md`).
 
