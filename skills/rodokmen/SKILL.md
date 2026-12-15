@@ -115,6 +115,9 @@ Pravidlá kvality:
   ostatné úpravy `osoby.py` a markdown nástrojom na úpravu súborů. Nikdy `sed -i` ani skript, ktorý súbor prepíše celý.
 - **`doc` len to, čo si čítal priamo na snímke.** Zhoda mena a doby bez priameho dokladu = `prob` + poznámka prečo.
 - **Nedomýšľaj si.** Neisté čítanie označ „(?)“, rozpory zapíš do `ISSUES`. Farári a pisári sa mýlili.
+- **Keď čítanie nejde** (veľa „[…]“, nečítaš mená a obce) – aj pri jedinom obrázku od používateľa – zisti príčinu
+  (rozlíšenie, kontrast, písmo, kontext), skús ju odstrániť a používateľovi napíš prečo a čo pomôže
+  (`matriky.md` → Keď sa zápis nedarí prečítať).
 - **Čítaj celý zápis vrátane okrajov** – neskoršie poznámky o úmrtí, sobáši, legitimizácii bývajú najcennejšie.
 - **Rodina cez čísla domov**: rovnaké číslo domu a remeslo naprieč generáciami je silná stopa; over panstvo/kraj v zápise.
 - U úradníkov, vojakov, lekárov, učiteľov, farárov skús noviny a ročenky (`portaly.md` → Noviny); pre 17. storočie súpisy, urbáre a pozemkové knihy (`portaly.md` / `metodika.md`).
@@ -188,7 +191,7 @@ a `zdroje/` (výrezy pre web / plné rozlíšenie), `dokumenty/` (originály od 
 | Nástroj | Na čo slúži |
 |---|---|
 | `aron_search.py`, `aron_img.py` | ARON (SOA Zámrsk): hľadanie zväzkov; snímka, trvalý odkaz, zápis zväzku |
-| `portafontium.py` | SOA Plzeň (Porta fontium) bez prehliadača |
+| `portafontium.py` | SOA Plzeň (Porta fontium): matriky aj gruntovné knihy (`/amtsbuch/`) bez prehliadača |
 | `ebadatelna.py` | SOA Praha: trvalý odkaz, náhľad a výrez zo snímky uloženej z prehliadača (sťahovať nesmie) |
 | `ahmp_search.sh`, `ahmp_scan.py` | matriky Prahy (AHMP) – len do 30. 11. 2026, potom prehliadač (`portaly.md`) |
 | `policie_prihlasky.py` | pražské policajné prihlášky 1850–1914 |

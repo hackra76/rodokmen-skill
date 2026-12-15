@@ -45,6 +45,27 @@ Dedinské farnosti viedli knihu často **po obciach**: každá obec má vlastný
 4. **Montáž stĺpcov:** vnútri oddielu vyrež stĺpec s menami (ženích/nevesta, dieťa, obec na okraji – aspoň 35 % šírky strany, užší odsekne mená) zo 4–8 snímok a zlep vedľa seba (`mapa_knihy.py … <od> <do> 1 --vedle --ostre --vyrez x0,y0,x1,y1`); celý zápis čítaj len pri kandidátoch. Pri vyblednutých knihách sa zápisy ľahko prehliadnu – tam radšej celé strany.
 5. **Pasce:** sobáš býva v oddieli obce nevesty, ale niektoré fary radili podľa ženícha; staršie knihy majú narodených, oddaných a zomrelých preložených a bez obsahu; čísla strán v samostatnom registri nemusia sedieť so stránkovaním knihy. Kým napíšeš „nenájdené“, zmapuj **všetky** oddiely.
 
+## Keď sa zápis nedarí prečítať
+Ak zostáva v prepise veľa „[…]“ (zhruba každé piate slovo) alebo nečítaš mená a obce, **nekonči polovičatým
+prepisom** – najskôr zisti príčinu a skús ju odstrániť:
+1. **Rozlíšenie.** Zisti rozmer obrázka (`magick identify x.jpg`). Celú stranu knihy nikdy nečítaj z jedného obrázka –
+   pred čítaním sa ti zmenšuje a písmo splynie. Čítaj po výrezoch (`overit.py`, pruhy po 3–5 riadkoch, neisté miesto
+   `magick … -filter Lanczos -resize 300%`). Snímku okna prehliadača (SOA Třeboň, eBadatelna, MZA) rob až po priblížení
+   na zápis, po častiach. Ak má samotný obrázok málo pixelov (riadok písma pod ~25 px: náhľad z portálu, fotka monitora či
+   knihy mobilom), lepšie čítanie z neho nevyrobíš – stiahni alebo odfoť znova v plnom rozlíšení.
+2. **Kontrast** – vyblednuté písmo, sivý mikrofilm, ale aj hnedý atrament na sivom papieri (gruntovné knihy 18. storočia):
+   `--kontrast`. Hustý rukopis čítaj z pruhov po 3–4 riadkoch v odtieňoch sivej s kontrastom a mierne zväčšených:
+   `magick x.jpg -crop <š>x<v>+<x>+<y> +repage -colorspace Gray -contrast-stretch 2%x30% -resize 125% pruh.jpg`
+   (overené: gruntovná kniha Kolinec 1779 – z polovice čitateľného textu na dve tretiny, slová sa prestali zlievať).
+   Sporné slovo potom ešte raz zvlášť na 200–300 %.
+3. **Písmo a jazyk** – kurent alebo latinka, slovensky, česky, nemecky, latinsky, maďarsky; neisté písmeno porovnaj s rovnakým písmenom
+   tej istej ruky na stránke.
+4. **Kontext** – mená a obce sa čítajú oveľa lepšie, keď vieš, čo čakať: dediny panstva, register knihy, susedné zápisy,
+   pri gruntovnej knihe predchádzajúci a ďalší zápis toho istého gruntu.
+Keď to ani potom nejde, napíš používateľovi stručne: čo si prečítal, **prečo zvyšok nie** (napr. „snímka okna má riadok
+písma 20 px – na kurent málo“) a **čo pomôže** (plné rozlíšenie, obec, hľadané meno). Samotné „napíšte mi meno
+a obec“ bez vysvetlenia nestačí.
+
 ## Čítanie písma a jazyky
 - **Jazyky na Slovensku (Uhorsko):** do cca 1840/1850 najmä latinčina, v rokoch 1840–1918 často maďarčina, v evanjelických matrikách bibličtina (slovakizovaná čeština) alebo nemčina, po roku 1918 slovenčina.
 - **Jazyky v Čechách a na Morave:** do ~1780 latinčina alebo čeština, potom nemčina (kurent), od ~1860 často čeština, v 20. storočí čeština.

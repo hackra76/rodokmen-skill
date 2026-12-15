@@ -6,6 +6,24 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3 – 2026-12-15
+
+**Nové**
+- Gruntovné (pozemkové) knihy a urbáre SOA Plzeň a okresných archívov kraja (Klatovy, Domažlice, Tachov…) na Porta
+  fontium sťahuje agent nástrojom `portafontium.py` v plnom rozlíšení, rovnako ako matriky – stačí adresa knihy
+  z prehliadača.
+
+**Návody**
+- Husté písmo gruntovných kníh 18. storočia (hnedý atrament na sivom papieri) číta agent z úzkych pruhov po 3–4 riadkoch
+  v sivej so zvýšeným kontrastom (`matriky.md` → Keď sa zápis nedarí prečítať).
+
+## 0.12.2 – 2026-12-15
+
+**Návody**
+- Keď sa zápis nedarí prečítať (veľa „[…]“, nečitateľné mená a obce), agent najskôr zistí príčinu – rozlíšenie
+  snímky, kontrast, písmo, chýbajúci kontext – a skúsi ju odstrániť. Keď to ani tak nejde, napíše, čo prečítal, prečo zvyšok nie
+  a čo pomôže – platí aj pre jediný obrázok poslaný na prečítanie.
+
 ## 0.12.1 – 2026-12-08
 
 - **Export GEDCOM (`ged_export.py`) a import (`ged_import.py`):** čistejší export bez mien v miestach a bez hádania miesta sobáša, príčina úmrtia len pri výslovnom `příčina:` / `príčina:`, ochrana osôb bez rokov, dátumy s `(?)` a mesiacmi slovami, čp./č. v adrese.

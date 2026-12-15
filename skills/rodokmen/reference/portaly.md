@@ -105,6 +105,11 @@ Portály často opakovane sťahujú rovnaké dáta. Na úsporu siete a ochranu p
 - `python -I -X utf8 tools/portafontium.py snimek <kniha> <cislo> pracovni/x.jpg` → stiahnutie snímky (automaticky cachované cez `cache.py`).
 - Výrez: `python -I -X utf8 tools/portafontium.py snimek <kniha> <cislo> pracovni/x.jpg 0,0,1,1`.
 - **Tempo:** portál vyžaduje 10 s medzi dopytmi (robots.txt „Crawl-delay: 10“) – brzda `slusne.py` to dodržiava automaticky.
+- **Gruntovné knihy a urbáre** (záložka Úřední knihy, adresa `…/amtsbuch/<archív>/<fond>/<kniha>`, aj okresné archívy kraja –
+  Klatovy, Domažlice, Tachov…): `info`, `snimek`, `link` a `svazek` berú aj takúto knihu – celú adresu alebo
+  `soap-kt/am-kolinec/k05` (kľúč `pf_soap-kt_am-kolinec_k05`). Knihu nájdi v prehliadači: Vyhledávání → Úřední knihy
+  (Místo = obec, Typ knihy = pozemková kniha). Nikdy ich nečítaj zo snímky okna prehliadača – stiahni snímku nástrojom
+  a čítaj po pruhoch (`matriky.md` → Keď sa zápis nedarí prečítať).
 
 ### SOA Třeboň (digi.ceskearchivy.cz) – iba v prehliadači
 - Od 2. 11. 2026 archív odmieta nástroj (HTTP 403). Matriky čítaj v prehliadači (Playwright alebo používateľ).
